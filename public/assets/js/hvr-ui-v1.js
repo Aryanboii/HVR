@@ -39,6 +39,14 @@
   const rl = $(".rl");
   if (rl) { if ("IntersectionObserver" in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { rl.classList.add("in"); o.disconnect(); } }, { threshold: .25 }); o.observe(rl); } else rl.classList.add("in"); }
 
+
+  /* ---- share map: native share sheet, else copy link ---- */
+  $$("[data-share-map]").forEach(b => b.addEventListener("click", async () => {
+    const url = "https://www.google.com/maps?q=28.2586583,77.61398", data = { title: "Shri Ram Enclave, Rabupura", text: "Shri Ram Enclave, Rabupura (HVR Infratech) location:", url };
+    try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); const t = b.textContent; b.textContent = "Link copied ✓"; setTimeout(() => b.textContent = t, 2200); } catch (e) { window.open(url, "_blank", "noopener"); }
+  }));
+
   /* ---- optional WhatsApp button: <body data-wa="91XXXXXXXXXX"> ---- */
   const wa = $("#wa"), num = (document.body.dataset.wa || "").replace(/\D/g, "");
   if (wa && num.length >= 10) { wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent("Hi HVR Infratech, I would like to know more about Shri Ram Enclave, Rabupura."); wa.hidden = false; wa.style.display = "inline-flex"; }

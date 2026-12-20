@@ -8,6 +8,6 @@
     });
   }
   var b = root.querySelector("[data-pe-launch]"); if (b) b.addEventListener("click", go);
-  if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "400px" }); io.observe(root); }
+  if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: "900px" }); io.observe(root); }
   if (/^#plot-/.test(location.hash)) go();
 })();

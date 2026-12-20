@@ -11,7 +11,7 @@
   vw.addEventListener("close", () => { vc.innerHTML = ""; });
   $(".x", vw).addEventListener("click", closeMedia);
   vw.addEventListener("click", e => { if (e.target === vw) closeMedia(); });
-  $$(".vt").forEach(b => b.addEventListener("click", () => showMedia('<video src="' + b.dataset.v + '" controls autoplay playsinline></video>', $("b", b).textContent)));
+  $$(".vt").forEach(b => b.addEventListener("click", () => showMedia('<video src="' + b.dataset.v + '" controls autoplay loop playsinline></video>', $("b", b).textContent)));
   $$(".zoom").forEach(b => b.addEventListener("click", () => showMedia('<img src="' + $("img", b).src + '" alt="">', "Shri Ram Enclave · layout plan")));
 
   /* ---- enquiry form ---- */

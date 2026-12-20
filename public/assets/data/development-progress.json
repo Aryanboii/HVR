@@ -1,54 +1,62 @@
 {
  "updated": "2026-12-12",
- "note": "Edit this file to update the tracker. status: started | in-progress | done. percent: a number 0-100, or null to show a moving 'in progress' bar. Never enter a percent you have not verified on site.",
+ "note": "Edit this file to update the tracker. status: started | in-progress | done. percent: a number 0-100, or null. Never enter a percent you have not verified on site. icon is fixed per item.",
  "items": [
   {
    "name": "Sewer line",
    "note": "Sewer line work for the layout has started at site.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "sewer"
   },
   {
    "name": "RCC road",
    "note": "RCC roads inside the project. Road base work is in progress.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "road"
   },
   {
    "name": "Park with walking area",
    "note": "A 2,500 sq. ft. park with a walking area for residents.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "park"
   },
   {
    "name": "Temple",
    "note": "A temple in the project for residents and visitors.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "temple"
   },
   {
    "name": "UPPCL light",
    "note": "Street lighting and power through UPPCL.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "power"
   },
   {
    "name": "Solar pole lights",
    "note": "Solar-powered pole lights along the roads.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "solar"
   },
   {
    "name": "Gated society",
    "note": "A gated society layout for a planned, secure neighbourhood.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "gate"
   },
   {
    "name": "Nali (drainage)",
    "note": "Drainage (nali) work for the layout has started.",
    "status": "started",
-   "percent": null
+   "percent": null,
+   "icon": "drain"
   }
  ]
 }

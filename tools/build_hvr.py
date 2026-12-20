@@ -59,7 +59,6 @@ FAQS = [
  ("Which documents should I check before buying a plot?", "Ask to see the ownership (title) documents, the approved layout plan, the proposed sale deed or registry draft, any RERA or authority registration that applies, and an encumbrance or no-dues certificate. Verify them independently, ideally with a property lawyer."),
  ("Will I get a registry for my plot?", "Registration of the sale deed is part of a standard plot purchase. Our team explains the registry process, timelines and charges for Shri Ram Enclave when you enquire. Please confirm these in writing before booking."),
  ("Who is selling Shri Ram Enclave?", f"The project is marketed by {LEGAL} from the corporate office at G-19, 3rd floor, Sector 16, Noida (near metro station, gate no. 3)."),
- ("Can I become a channel partner for Rabupura plots?", "Yes. Agents and advisors can earn ₹1 Lakh+ commission per sale on Rabupura plots. Terms and conditions apply, and commission is paid after the sale closes."),
 ]
 
 # ---------------------------------------------------------------- shared blocks
@@ -113,7 +112,7 @@ def header(active=""):
   <nav class="main" aria-label="Primary">{links}<button class="btn" data-open="customer">Book site visit</button></nav>
   <button id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
 </div></header>
-<div id="mn" aria-label="Menu">{mlinks}<div class="btns"><button class="btn" data-open="customer">Book a free site visit</button><button class="btn g" data-open="partner">Channel partner</button></div></div>
+<div id="mn" aria-label="Menu">{mlinks}<div class="btns"><button class="btn" data-open="customer">Book a free site visit</button></div></div>
 '''
 
 def footer():
@@ -121,14 +120,14 @@ def footer():
   <div class="fg">
     <div><img class="fl" src="{LOGO_L}" alt="{LEGAL}" width="160" height="57" loading="lazy"><p>Plots at Shri Ram Enclave, Rabupura, near Jewar Airport. Land. Legacy. Lifestyle.</p></div>
     <div><b>Rabupura</b><ul><li><a href="{P_PROJ}">Shri Ram Enclave plots</a></li><li><a href="{P_DEV}">Development updates</a></li><li><a href="{P_LOC}">Plots near Jewar Airport</a></li><li><a href="{P_FAQ}">Buyer FAQs</a></li></ul></div>
-    <div><b>Company</b><ul><li><a href="/#company">Company profile</a></li><li><a href="#" data-open="partner">Channel partners</a></li><li><a href="#" data-open="customer">Book a site visit</a></li></ul></div>
+    <div><b>Company</b><ul><li><a href="/#company">Company profile</a></li><li><a href="#" data-open="customer">Book a site visit</a></li></ul></div>
     <div><b>Corporate office</b><p>{ADDR}</p><b style="margin-top:20px">Udyam Registration No.</b><p>{UDYAM}</p></div>
   </div>
   <p class="dis">Photos and videos are site and developer-brochure material; brochure renders are conceptual. Prices, distances, travel times, amenities and benefits are indicative, per developer information, and subject to change without notice. Rental, appreciation and return potential are not guaranteed. Not an offer or contract. Please verify RERA registration and approvals before purchase. T&amp;Cs apply. © {LEGAL}</p>
   <p class="cr">Created by <a href="">Aryan</a></p>
 </div></footer>
 
-<div class="sb" id="sb"><button data-open="customer">Enquire now</button><button data-open="partner">Become a partner</button></div>
+<div class="sb" id="sb"><button data-open="customer">Book a free site visit</button></div>
 <a class="wa" id="wa" href="#" aria-label="Chat on WhatsApp" hidden>WhatsApp us</a>
 
 <dialog id="eq" aria-label="Enquiry">
@@ -142,7 +141,6 @@ def footer():
         <label for="f-phone">Phone number *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
         <div class="cu"><label for="f-budget">Budget</label><select id="f-budget" name="budget"><option value="">Select your budget</option><option>Under ₹25 Lakh</option><option>₹25 – 50 Lakh</option><option>₹50 Lakh – ₹1 Crore</option><option>Above ₹1 Crore</option></select>
           <label for="f-req">Requirement</label><select id="f-req" name="requirement"><option value="">Select plot requirement</option><option>Around 100 sq. yd.</option><option>Below 100 sq. yd.</option><option>Above 100 sq. yd.</option><option>Not sure yet, need guidance</option></select></div>
-        <div class="pa"><label for="f-exp">Experience in real estate / sales</label><select id="f-exp" name="experience"><option value="">Select</option><option>No experience (fresher)</option><option>Less than 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5+ years</option></select><label for="f-prof">Profession</label><input id="f-prof" name="profession" placeholder="e.g. Property dealer, Insurance agent, Business owner"></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="er" role="alert"></div>
         <button type="submit">Submit</button>
@@ -176,8 +174,7 @@ def explorer(h2, p):
     return f'''<section class="sec sky" id="explore-3d" aria-labelledby="pe-h"><div class="stars"></div>
   <div class="wrap wide" style="position:relative"><div class="sh c rv"><span class="kick">Interactive layout</span><h2 id="pe-h">{h2}</h2><p>{p}</p></div>
   <div class="pe-shell"><div class="pe-wrap"><div class="pe" id="pe">
-    <div class="pe-ph"><picture><source type="image/webp" srcset="/assets/img/rabupura-layout-plan-4646ba6a.webp"><img src="/assets/img/rabupura-layout-plan-4646ba6a.jpg" alt="Layout plan of Shri Ram Enclave, Rabupura: the interactive 3D plot explorer is built from this plan" width="1500" height="1800" loading="lazy" decoding="async"></picture>
-      <div class="pe-phc"><button class="btn" type="button" data-pe-launch>Launch 3D explorer</button><p class="pe-err" role="alert">The interactive explorer could not load. You can still study the layout plan or ask our team for plot details.</p></div></div>
+    <div class="pe-ph"><div class="pe-spin" aria-hidden="true"></div><p>Loading the 3D layout…</p><button class="btn" type="button" data-pe-launch>Open the 3D layout</button><p class="pe-err" role="alert">The 3D layout could not load. Ask our team and we will share the plan and plot details.</p></div>
   </div></div></div></div>
 </section>
 '''
@@ -204,17 +201,35 @@ def ruler(h2, p, extra=""):
 </div></div></section>
 '''
 
+ICONS = {
+ "sewer": '<path d="M3 7h9a4 4 0 0 1 4 4v3"/><path d="M16 14a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/><path d="M3 12h5a2 2 0 0 1 2 2v7"/><path d="M7 21h6"/>',
+ "road": '<path d="M9 3 4 21M15 3l5 18"/><path d="M12 5v3M12 11v3M12 17v3"/>',
+ "park": '<path d="M12 21v-7"/><path d="M12 3a5 5 0 0 0-4 8 4 4 0 0 0 1 6h6a4 4 0 0 0 1-6 5 5 0 0 0-4-8z"/><path d="M4 21h16"/>',
+ "temple": '<path d="M12 2v3"/><path d="M7 9a5 5 0 0 1 10 0"/><path d="M5 9h14"/><path d="M7 9v11M17 9v11M12 9v11"/><path d="M3 21h18"/>',
+ "power": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ "solar": '<path d="M5 9l2-5h10l2 5z"/><path d="M12 4v5M8.5 4l-.7 5M15.5 4l.7 5"/><path d="M12 9v12M8 21h8"/>',
+ "gate": '<path d="M4 21V8l4-3v16M20 21V8l-4-3v16"/><path d="M8 10h8M8 21V10M16 21V10M12 10v11"/>',
+ "drain": '<path d="M12 3s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/><path d="M3 21h18"/>',
+}
+STAGES = ["Planned", "Started", "Building", "Done"]
+
+def stepper(cur):
+    li = "".join(f'<li class="{"on" if i < cur else ""}{" cur" if i == cur - 1 else ""}"><i></i><span>{n}</span></li>' for i, n in enumerate(STAGES))
+    return f'<ol class="stp" data-s="{cur}" aria-label="Stage {cur} of 4: {STAGES[cur-1]}">{li}</ol>'
+
 def tracker(h2, p):
     items = ""
-    for i in prog["items"]:
-        items += f'<article class="dk"><div class="top"><h3>{e(i["name"])}</h3><span class="st">Work started</span></div><p>{e(i["note"])}</p><div class="hz ind" role="progressbar" aria-label="{e(i["name"])} work in progress"><i></i></div></article>'
+    for n, i in enumerate(prog["items"], 1):
+        items += (f'<article class="dk" data-k="{i["icon"]}"><span class="no" aria-hidden="true">{n:02d}</span>'
+                  f'<div class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[i["icon"]]}</svg></div>'
+                  f'<span class="st">Work started</span><h3>{e(i["name"])}</h3><p>{e(i["note"])}</p>{stepper(2)}</article>')
     return f'''<section class="sec wine" id="progress" aria-labelledby="dt-h"><div class="stars"></div><div class="wrap" style="position:relative">
   <div class="sh rv"><span class="kick">Live from the site</span><h2 id="dt-h">{h2}</h2><p>{p} Last updated <span class="dt-up">{DEV_UPDATED}</span>.</p></div>
   <div class="dtk" id="dtk">{items}</div>
   <p class="note" style="color:rgba(255,244,226,.6)">Progress is indicative and may change. Ask our team for the latest status or see it yourself on a free site visit.</p>
   {{LOG}}
 </div></section>
-<script src="/assets/js/dev-tracker-v2.js" defer></script>
+<script src="/assets/js/dev-tracker-v3.js" defer></script>
 '''
 
 def vid_grid(v, cls="vs"):
@@ -233,7 +248,7 @@ def final_cta():
   <span class="kick" style="display:flex;justify-content:center;position:relative;z-index:2">Free site visit</span>
   <h2 class="rv">Stand on your plot <i class="gold">at sunrise.</i></h2>
   <p>Tell us your budget and requirement. Our team will call you and arrange a free site visit at Rabupura.</p>
-  <div class="btns"><button class="btn" data-open="customer">Book a free site visit</button><button class="btn g" data-open="partner">Become a channel partner</button></div>
+  <div class="btns"><button class="btn" data-open="customer">Book a free site visit</button><a class="btn g" href="/shri-ram-enclave-rabupura#explore-3d">Explore the layout in 3D</a></div>
 </div></section>
 '''
 
@@ -272,7 +287,7 @@ def home():
 <section class="sec" id="company" aria-labelledby="cp-h"><div class="wrap">
   <div class="sh c rv"><span class="kick">Company profile</span><h2 id="cp-h">The people behind <i>HVR Infratech.</i></h2><p>{LEGAL} develops plotted projects where airports and expressways are taking shape. Shri Ram Enclave at Rabupura is our current project, backed by site visits, honest guidance and clear paperwork.</p></div>
   <div class="ppl">
-    <article class="pp rv"><div class="ph"><img src="/assets/img/team-vikram-8ab14a6d.jpg" alt="Vikram Rajput, Founder and CEO of HVR Infratech" loading="lazy" decoding="async" width="480" height="600"></div><h3>Vikram Rajput</h3><div class="rl2">Founder &amp; CEO</div><p>Guiding projects, partnerships and on-ground delivery with a focus on transparency.</p></article>
+    <article class="pp rv"><div class="ph"><img src="/assets/img/team-vikram-8ab14a6d.jpg" alt="Vikram Rajput, Founder and CEO of HVR Infratech" loading="lazy" decoding="async" width="480" height="600"></div><h3>Vikram Rajput</h3><div class="rl2">Founder &amp; CEO</div><p>Guiding every project and customer with a focus on transparency and on-ground delivery.</p></article>
     <article class="pp rv"><div class="ph"><img src="/assets/img/team-founder-ddc44ed1.jpg" alt="Manoj Jain, Founder and CEO of HVR Infratech" loading="lazy" decoding="async" width="840" height="837"></div><h3>Manoj Jain</h3><div class="rl2">Founder &amp; CEO</div><q>Let’s Grow Together. Let’s Build a Better Tomorrow.</q></article>
   </div>
   <div class="facts rv"><div><small>Company</small><b>{LEGAL}</b></div><div><small>Udyam Registration No.</small><b>{UDYAM}</b></div><div><small>Corporate office</small><b>{ADDR}</b></div><div><small>Current project</small><b>Shri Ram Enclave, Rabupura</b></div></div>
@@ -284,7 +299,6 @@ def home():
   <div class="rv">{faq_list(FAQS[:6])}</div></div>
 </div></section>
 
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="strip rv"><div><span class="kick">Channel partners</span><h3>Sell Rabupura plots. Earn ₹1 Lakh+ per sale.</h3><p>Agents and advisors bring the buyers; we handle the project, paperwork and site visits. Commission is paid after the sale closes. Terms &amp; conditions apply.</p></div><button class="btn d" data-open="partner">Become a channel partner</button></div></div></section>
 </main>
 {final_cta()}
 {footer()}'''
@@ -325,7 +339,7 @@ def project():
     <button class="zoom" type="button" aria-label="Enlarge layout plan"><picture><source type="image/webp" srcset="/assets/img/rabupura-layout-plan-4646ba6a.webp"><img src="/assets/img/rabupura-layout-plan-4646ba6a.jpg" alt="Layout plan of Shri Ram Enclave, Rabupura" width="1500" height="1800" loading="lazy" decoding="async"></picture><span>Tap to enlarge</span></button></div>
   <div class="rv"><span class="kick">On the map</span><h2 style="margin:16px 0 24px">Find <i>the site.</i></h2>
     <div class="map"><iframe title="Shri Ram Enclave on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=16&hl=en&output=embed"></iframe></div>
-    <div class="btns" style="margin-top:18px"><a class="btn d" href="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=en" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination={GEO[0]},{GEO[1]}" target="_blank" rel="noopener">Get directions</a></div></div>
+    <div class="btns" style="margin-top:18px"><a class="btn d" href="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=en" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination={GEO[0]},{GEO[1]}" target="_blank" rel="noopener">Get directions</a><button class="btn o" type="button" data-share-map>Share map</button><a class="btn o" id="wa-share" href="https://wa.me/?text=Shri%20Ram%20Enclave%2C%20Rabupura%20(HVR%20Infratech)%3A%20https%3A%2F%2Fwww.google.com%2Fmaps%3Fq%3D28.2586583%2C77.61398" target="_blank" rel="noopener">Share on WhatsApp</a></div></div>
 </div></div></section>
 {ruler("Everything within <i>a short drive.</i>", "Distances from the project gate, as per the layout plan.")}
 <section class="sec dark" id="gallery"><div class="wrap">
@@ -379,7 +393,7 @@ def location():
     h += ruler("From the project <i>gate.</i>", "Eight landmarks, measured from Shri Ram Enclave.")
     h += f'''<section class="sec" style="padding-top:0"><div class="wrap"><div class="two">
   <div class="rv"><span class="kick">On the map</span><h2 style="margin:16px 0 24px">Shri Ram Enclave <i>on the map.</i></h2><p style="margin-bottom:20px">Rabupura (G.B. Nagar), Greater Noida, Uttar Pradesh, close to the Yamuna Expressway and the Jewar Airport belt.</p>
-    <div class="btns"><a class="btn d" href="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=en" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination={GEO[0]},{GEO[1]}" target="_blank" rel="noopener">Get directions</a></div></div>
+    <div class="btns"><a class="btn d" href="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=17&hl=en" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination={GEO[0]},{GEO[1]}" target="_blank" rel="noopener">Get directions</a><button class="btn o" type="button" data-share-map>Share map</button><a class="btn o" id="wa-share" href="https://wa.me/?text=Shri%20Ram%20Enclave%2C%20Rabupura%20(HVR%20Infratech)%3A%20https%3A%2F%2Fwww.google.com%2Fmaps%3Fq%3D28.2586583%2C77.61398" target="_blank" rel="noopener">Share on WhatsApp</a></div></div>
   <div class="map rv"><iframe title="Shri Ram Enclave on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={GEO[0]},{GEO[1]}&z=16&hl=en&output=embed"></iframe></div>
 </div></div></section>
 <section class="sec dark"><div class="wrap">
