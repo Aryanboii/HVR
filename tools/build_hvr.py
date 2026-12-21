@@ -252,6 +252,52 @@ def final_cta():
 </div></section>
 '''
 
+
+def story():
+    q = lambda x: html.escape(json.dumps(x, ensure_ascii=False), quote=True)
+    ch = [
+     ("Overview", "A planned neighbourhood of %d plots" % N_PLOTS, "Shri Ram Enclave is laid out on one planned site at Rabupura, Greater Noida. Scroll to fly through the layout. The homes you see are illustrative, drawn for scale.",
+       {"n": str(N_PLOTS), "u": "plots", "rows": [["Location", "Rabupura, G.B. Nagar"], ["Plot sizes", "58–508 sq. yd."], ["Most common", "100 sq. yd."], ["Roads", "30, 24 &amp; 22 ft"]]}),
+     ("Gate &amp; roads", "A 30 ft main road, and a gate to match", "The layout is built around a 30 ft main road, with 24 ft and 22 ft internal roads. A gated entrance, plantation and street lighting are part of the development work on site.",
+       {"n": "30 ft", "u": "main road", "rows": [["Internal roads", "24 ft &amp; 22 ft"], ["Entrance", "Gated layout"], ["Street lights", "UPPCL &amp; solar"], ["Plantation", "Along the roads"]]}),
+     ("100 sq. yd.", "100 sq. yd.: the most common plot", f"{N100} of the {N_PLOTS} plots are 100 sq. yd., about 900 sq. ft. Most are 22 ft 6 in by 40 ft, a size that suits a compact family home with a small front and back yard.",
+       {"n": "100", "u": "sq. yd.", "rows": [["Area", "≈ 900 sq. ft."], ["Typical plot", "22′-6″ × 40′"], ["Plots this size", str(N100)], ["Price", "On request"]]}),
+     ("200 sq. yd.", "200 sq. yd.: room to build bigger", f"{N200} plots are 200 sq. yd., about 1,800 sq. ft. Most measure 24 ft by 75 ft, for larger homes or extra garden space.",
+       {"n": "200", "u": "sq. yd.", "rows": [["Area", "≈ 1,800 sq. ft."], ["Typical plot", "24′ × 75′"], ["Plots this size", str(N200)], ["Price", "On request"]]}),
+     ("73.33 sq. yd.", "73.33 sq. yd.: compact and efficient", f"{N73} plots are 73.33 sq. yd., about 660 sq. ft., for smaller budgets.",
+       {"n": "73.33", "u": "sq. yd.", "rows": [["Area", "≈ 660 sq. ft."], ["Plots this size", str(N73)], ["Price", "On request"], ["Availability", "Ask our team"]]}),
+     ("Plot colours", "One colour for every size", "Plots of the same size share one colour, so the whole layout reads at a glance. Use the plot finder below to search by number, size and road width.",
+       {"n": "58–508", "u": "sq. yd.", "rows": [["100 sq. yd.", f"{N100} plots"], ["200 sq. yd.", f"{N200} plots"], ["73.33 sq. yd.", f"{N73} plots"], ["Other sizes", f"{N_OTHER} plots"]]}),
+     ("Location", "About 10 km from Jewar Airport", "Film City is about 4 km away and the Yamuna Expressway about 5 km, as per the layout plan. Come and see it in person: our team arranges free site visits.",
+       {"n": "~10 km", "u": "to Jewar Airport", "rows": [["Film City", "~4 km"], ["Yamuna Expressway", "~5 km"], ["Galgotias University", "~10 km"], ["Buddh Circuit (F1)", "~15 km"]]}),
+    ]
+    n = len(ch)
+    cards = ""
+    for i, (lab, h3, p, st) in enumerate(ch):
+        rows = "".join(f"<li><span>{a}</span><b>{b}</b></li>" for a, b in st["rows"])
+        cta = f'<div class="btns" style="margin-top:18px"><button class="btn" data-open="customer">Book a free site visit</button></div>' if i == n - 1 else ""
+        cards += f'<article class="sc" data-i="{i}" data-stat="{q(st)}"><span class="kick">{i+1:02d} / {n:02d}</span><h3>{h3}</h3><p>{p}</p><ul class="sc-rows">{rows}</ul>{cta}</article>'
+    tl = "".join(f'<button type="button" aria-label="Go to: {lab}"><i></i><span>{lab}</span></button>' for lab, *_ in ch)
+    return f'''<section class="story" id="tour-3d" style="--n:{n}" aria-label="Scroll-driven 3D tour of Shri Ram Enclave">
+  <div class="story-stick">
+    <div class="story-cv"></div>
+    <div class="story-load" aria-hidden="true"><div class="pe-spin"></div><p>Loading the 3D tour…</p></div>
+    <div class="tilt top" aria-hidden="true"></div><div class="tilt bot" aria-hidden="true"></div>
+    <div class="story-pin" hidden aria-hidden="true"><b></b><span></span></div>
+    <div class="story-cards">{cards}</div>
+    <aside class="story-stat" aria-hidden="true"><div class="sbig"><b></b><span></span></div><ul class="sbr"></ul><p>Homes and trees are illustrative.</p></aside>
+    <nav class="tl" aria-label="Tour chapters"><div class="tl-line"><div class="tl-fill"></div></div><div class="tl-dots">{tl}</div></nav>
+    <div class="story-hint" aria-hidden="true">Scroll to move through the layout <span>↓</span></div>
+  </div>
+  <figure class="story-fb"><img src="/assets/img/rabupura-layout-plan-4646ba6a.jpg" alt="Layout plan of Shri Ram Enclave, Rabupura" width="1500" height="1800" loading="lazy"></figure>
+</section>
+<script src="/assets/js/story-loader-v1.js" defer></script>
+'''
+
+def tour_intro():
+    return '''<section class="sec sky" style="padding-bottom:clamp(36px,5vw,64px)"><div class="stars"></div><div class="wrap" style="position:relative"><div class="sh c" style="margin-bottom:0"><span class="kick">The 3D tour</span><h2>Fly through <i class="gold">Shri Ram Enclave.</i></h2><p>Scroll down and the camera takes you from the sky to the gate, then down to the plots, one size at a time.</p></div></div></section>
+'''
+
 def write(name, s):
     open(os.path.join(ROOT, name), "w").write(s)
 
@@ -280,7 +326,8 @@ def home():
 </div></div></section>
 
 {ruler("On the road <i>to Jewar.</i>", "Film City, the Yamuna Expressway, Galgotias University and the Jewar (Noida International) Airport site all sit within a short drive of Shri Ram Enclave.")}
-{explorer("Walk every plot <i>before you visit.</i>", "Rotate the layout, search by plot number, filter by size and road width, then enquire about the exact plot you like. Tap <b>Around</b> to see Film City, the airport and the university.")}
+{tour_intro()}{story()}
+{explorer("Now find <i>your plot.</i>", "Rotate the layout, search by plot number, filter by size and road width, then enquire about the exact plot you like. Tap <b>Around</b> to see Film City, the airport and the university.")}
 {sizes()}
 {tracker("Watch Rabupura <i>being built.</i>", "Work has already started at the project. Here is what is going up on site.").replace("{LOG}", log)}
 
@@ -332,7 +379,8 @@ def project():
     <p>Rabupura is about 5 km from the Yamuna Expressway and about 10 km from the Jewar (Noida International) Airport site, with Film City, Galgotias University and the Buddh International (F1) Circuit in the surrounding area. <a href="{P_LOC}">See the full location guide</a>.</p>
     <div class="btns" style="margin-top:26px"><button class="btn" data-open="customer">Get best deal &amp; availability</button><a class="btn o" href="{P_DEV}">Development updates</a></div></div>
 </div></div></section>
-{explorer("Explore Shri Ram Enclave <i>in 3D.</i>", "Explore every plot, compare plot sizes, check availability and find your ideal property.")}
+{tour_intro()}{story()}
+{explorer("Now find <i>your plot.</i>", "Explore every plot, compare plot sizes, check availability and find your ideal property.")}
 {sizes()}
 <section class="sec" style="padding-top:0" id="layout"><div class="wrap"><div class="two">
   <div class="rv"><span class="kick">Layout plan</span><h2 style="margin:16px 0 24px">Plan, map <i>&amp; roads.</i></h2>
