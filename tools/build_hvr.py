@@ -298,7 +298,16 @@ def tour_intro():
     return '''<section class="sec sky" style="padding-bottom:clamp(36px,5vw,64px)"><div class="stars"></div><div class="wrap" style="position:relative"><div class="sh c" style="margin-bottom:0"><span class="kick">The 3D tour</span><h2>Fly through <i class="gold">Shri Ram Enclave.</i></h2><p>Scroll down and the camera takes you from the sky to the gate, then down to the plots, one size at a time.</p></div></div></section>
 '''
 
+import re, hashlib
+def _ver(m):
+    path = os.path.join(ROOT, m.group(1).lstrip("/"))
+    try: h = hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
+    except OSError: return m.group(0)
+    return m.group(1) + "?v=" + h
+
 def write(name, s):
+    # cache-busting: every local css/js gets ?v=<content hash>, so a redeploy can never be served stale
+    s = re.sub(r'(/assets/(?:css|js)/[A-Za-z0-9_.\-]+\.(?:css|js))(?=")', _ver, s)
     open(os.path.join(ROOT, name), "w").write(s)
 
 # ---------------------------------------------------------------- HOME

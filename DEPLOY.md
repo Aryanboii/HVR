@@ -12,3 +12,8 @@
 5. **Domain**: Project → Settings → Domains → add your domain and set the DNS records Vercel shows.
    If the domain is not `www.a1infratech.in`, edit `SITE` at the top of `tools/build_hvr.py`, run `python3 tools/build_hvr.py`, commit and push.
 6. **After going live**: submit `/sitemap.xml` in Google Search Console, create the Google Business Profile, add the RERA number and phone/WhatsApp (`<body data-wa="91XXXXXXXXXX">` is set in `build_hvr.py`).
+
+## If the 3D model does not show
+- Do **not** open `index.html` by double-clicking (file://). Browsers block the 3D scripts and data that way. Use `npm run dev`, or the deployed Vercel URL.
+- After a new deploy press **Ctrl+Shift+R** (hard refresh) once. CSS/JS files now carry a `?v=hash` and are always re-checked, so a redeploy cannot be served stale.
+- The 3D needs WebGL (on in all current phones/browsers). Without it the tour shows the plain chapter text and layout plan, and the plot finder switches to its 2D view.

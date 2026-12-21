@@ -19,9 +19,9 @@ export async function mount(root) {
   /* ---------- renderer (throws when WebGL is unavailable; the loader handles that) ---------- */
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   const small = Math.min(innerWidth, innerHeight) < 600;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const canvas = renderer.domElement; canvas.style.cssText = "display:block;width:100%;height:100%"; canvas.setAttribute("aria-hidden", "true"); host.appendChild(canvas);
+  const canvas = renderer.domElement; canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); root.classList.remove("story-on"); root.classList.add("story-nogl"); }); canvas.style.cssText = "display:block;width:100%;height:100%"; canvas.setAttribute("aria-hidden", "true"); host.appendChild(canvas);
 
   /* ---------- world ---------- */
   const S = 1 / data.meta.pxPerFt, plots = data.plots;
@@ -41,7 +41,7 @@ export async function mount(root) {
   scene.add(new THREE.HemisphereLight(0xfff1dc, 0xd8c3a0, 2.0));
   const sun = new THREE.DirectionalLight(0xffdfb0, 2.7); sun.position.set(-620, 520, 360); sun.castShadow = true;
   const sc = sun.shadow.camera; sc.left = -HW * 1.15; sc.right = HW * 1.15; sc.top = HD * 1.2; sc.bottom = -HD * 1.2; sc.near = 50; sc.far = 2400;
-  sun.shadow.mapSize.set(small ? 2048 : 4096, small ? 2048 : 4096); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.5; scene.add(sun);
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.5; scene.add(sun);
   const add = (geo, mat, o = {}) => { const m = new THREE.Mesh(geo, mat); Object.assign(m, o); scene.add(m); return m; };
 
   /* ground, site pad, tail */
